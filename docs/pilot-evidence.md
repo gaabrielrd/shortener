@@ -7,6 +7,20 @@
 - [x] `npm run test:e2e` desktop e mobile — 3 passaram, 1 visual foi ignorado por plataforma
 - [x] `npm audit --audit-level=high` — sem high/critical; 10 moderadas transitivas
 
+### Revalidação em 19 de dezembro de 2026
+
+- `npm run validate` passou com as mesmas contagens e cobertura acima dos limites.
+- As 26 integrações Firebase passaram. O primeiro smoke encontrou um `504`
+  intermitente ao carregar `redirectLink`; a repetição isolada passou com 75 ms
+  de latência aquecida.
+- O E2E mobile e o contrato visual passaram; a jornada Chromium passou isolada
+  em 40,9 s após estabilizar a espera pelo Auth Emulator e pelo cold start do
+  convite. Uma execução agregada posterior não iniciou dentro dos 120 s do
+  webServer.
+- O host usou Node 24.21.0, apesar de o projeto e as Functions declararem Node 22. O Emulator Suite avisou sobre essa divergência e sobre a versão antiga de
+  `firebase-functions`; nenhuma dependência ou configuração foi alterada nesta
+  revalidação.
+
 ## Produção
 
 - [x] Google Auth habilitado e domínio Hosting autorizado — popup de produção

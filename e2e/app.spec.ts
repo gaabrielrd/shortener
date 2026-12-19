@@ -262,7 +262,7 @@ test('entra com Google emulado, persiste perfil e encerra a sessão', async ({
       normalizeMobilePopup,
     );
     await memberPage.waitForURL(/\/invite\/[A-Za-z0-9_-]{43}$/);
-    await expect(memberPage.getByText('Convite aceito')).toBeVisible();
+    await expect(memberPage.getByText('Convite aceito')).toBeVisible({ timeout: 15_000 });
 
     const updatedProfilesResponse = await request.get(
       'http://127.0.0.1:8080/v1/projects/demo-shortener/databases/(default)/documents/users',
